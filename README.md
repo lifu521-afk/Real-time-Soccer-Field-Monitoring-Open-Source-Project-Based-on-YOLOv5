@@ -1,39 +1,39 @@
-﻿# 足球赛场实时监测项目（YOLOv5 开源参考版）
+# Football Field Real-Time Monitoring Project (YOLOv5 Open-Source Reference)
 
-> 基于 YOLOv5 的足球赛场实时监测开源项目：用于上传 GitHub，供他人学习、复现与二次开发。
+> A YOLOv5-based football field real-time monitoring open-source project for GitHub sharing, learning, reproduction, and secondary development.
 
-[中文说明](./README.zh-CN.md)
+[Chinese Version](./README.zh-CN.md)
 
-## 项目简介
+## Project Overview
 
-### 这个项目是做什么的
+### What this project does
 
-本项目是面向 GitHub 共享的足球赛场实时监测参考实现，核心目标是实时识别球员、足球、裁判、球门等目标并定位其边界框，输出可用于复现与部署的检测结果。
+This project is a GitHub-shared reference implementation for football field real-time monitoring. It detects and localizes key targets such as players, footballs, referees, and goals with bounding boxes, and outputs results ready for reproduction and deployment.
 
-### 这个项目有什么作用
+### Why this project is useful
 
-- 为开发者提供一套可复现的训练、验证、推理流程
-- 帮助快速迭代实验，提升检测精度与稳定性
-- 支持将训练后的模型用于足球视频实时监测、事件统计与赛后分析
+- Provides a reproducible end-to-end pipeline for training, validation, and inference
+- Helps iterate experiments quickly and improve detection accuracy and stability
+- Supports real-time football video monitoring, event statistics, and post-match analysis
 
-### 使用的模型
+### Model used
 
-本项目基于 **YOLOv5** 目标检测模型，默认可从 `yolov5s.pt` 预训练权重开始微调训练；训练完成后使用 `best.pt` 进行验证和推理。
+This project is based on the **YOLOv5** object detection model. It can be fine-tuned from the pretrained `yolov5s.pt` weights, and uses `best.pt` for validation and inference.
 
-## 项目亮点
+## Highlights
 
-- 保留检测主链路：`train.py` / `val.py` / `detect.py`
-- 项目结构精简：去除分类、分割、云部署与 CI 非核心模块
-- 易复现：提供完整环境安装与训练验证推理命令
+- Keeps the core detection workflow: `train.py` / `val.py` / `detect.py`
+- Uses a streamlined project structure with non-core modules removed
+- Provides reproducible commands for environment setup and full workflow execution
 
-## 首页导航
+## Quick Navigation
 
-- 数据配置：`dataset/data.yaml`
-- 训练配置：`data/`、`models/`
-- 公共工具：`utils/`
-- 上传检查：`GITHUB_UPLOAD_CHECKLIST.md`
+- Dataset config: `dataset/data.yaml`
+- Training config: `data/`, `models/`
+- Utility modules: `utils/`
+- Upload checklist: `GITHUB_UPLOAD_CHECKLIST.md`
 
-## 快速复现
+## Quick Start
 
 ```bash
 pip install -r requirements.txt
@@ -42,16 +42,15 @@ python val.py --data dataset/data.yaml --weights runs/train/exp/weights/best.pt
 python detect.py --weights runs/train/exp/weights/best.pt --source <image_or_video_path>
 ```
 
-## 结果展示（占位）
+## Results (Placeholder)
 
-
-| 项目 | 内容 |
+| Item | Value |
 |---|---|
-| 最佳模型 | `runs/train/exp/weights/best.pt` |
-| 验证指标 | mAP@0.5: `待填写` / mAP@0.5:0.95: `待填写` |
-| 可视化结果 | `assets/results/example1.jpg`（占位） |
+| Best model | `runs/train/exp/weights/best.pt` |
+| Validation metrics | mAP@0.5: `TBD` / mAP@0.5:0.95: `TBD` |
+| Visualization | `assets/results/example1.jpg` (placeholder) |
 
-## 项目结构
+## Project Structure
 
 ```text
 .
@@ -68,7 +67,8 @@ python detect.py --weights runs/train/exp/weights/best.pt --source <image_or_vid
 └── GITHUB_UPLOAD_CHECKLIST.md
 ```
 
+## Upload Recommendations
 
-- 提交前先检查：`GITHUB_UPLOAD_CHECKLIST.md`
-- 不建议提交：`dataset/` 原始数据、`runs/` 训练产物、压缩包与本地缓存
-- 建议提交：源码、配置、关键实验参数、可复现实验命令
+- Review before commit: `GITHUB_UPLOAD_CHECKLIST.md`
+- Avoid committing: raw `dataset/` files, `runs/` artifacts, archives, and local caches
+- Recommended to commit: source code, configs, key experiment settings, and reproducible commands
